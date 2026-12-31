@@ -1,9 +1,10 @@
-name: CI
+name: CI/CD
 
-# Checks every pull request and every push to main.
-# Deployment (CD) is handled by Vercel's Git integration: pushes to main go to
-# production, pull requests get a preview URL. This workflow makes sure nothing
-# broken gets there.
+# CI: every pull request and push to main is linted, built and size-checked.
+# CD: if that passes, the build is deployed to Cloudflare Pages
+#     (main -> production, pull requests -> a preview URL).
+# Needs repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID;
+# without them the deploy job is skipped and CI still runs.
 on:
   push:
     branches: [main]
@@ -63,3 +64,49 @@ jobs:
           name: dist
           path: Dynamic/dist
           retention-days: 7
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Forked PRs can't read secrets, so only deploy same-repo PRs and main.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      deployments: write
+    env:
+      PROJECT: akhiltuluri
+    steps:
+      - name: Check Cloudflare secrets
+        id: secrets
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "Cloudflare secrets not set yet, skipping deploy."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download build
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Deploy
+        id: deploy
+        if: steps.secrets.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: pages deploy dist --project-name=${{ env.PROJECT }} --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.sha }}
+
+      - name: Summary
+        if: steps.secrets.outputs.ready == 'true'
+        run: echo "### Deployed to ${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
