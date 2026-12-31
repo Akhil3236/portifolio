@@ -1605,3 +1605,12 @@ button {
   cursor: progress;
   opacity: 0.8;
 }
+
+/* Cal.com booking modal. Its iframe page has no color-scheme (= light).
+   If the iframe element inherits our dark scheme, the browser paints an
+   opaque white backdrop behind it. Matching schemes keeps it transparent. */
+cal-modal-box,
+cal-floating-button,
+cal-inline {
+  color-scheme: light;
+}
