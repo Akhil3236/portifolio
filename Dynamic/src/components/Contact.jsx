@@ -39,7 +39,7 @@ export default function Contact() {
     <section className="section" id="contact">
       <div className="container">
         <SectionHeading
-          index="06"
+          index="07"
           eyebrow="Contact"
           title="Let’s build something."
           intro="Open to new projects, roles and collaborations. The fastest way to reach me is a quick call or an email."

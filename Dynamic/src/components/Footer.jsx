@@ -8,6 +8,7 @@ const sections = [
   ['experience', 'Experience'],
   ['projects', 'Projects'],
   ['skills', 'Skills'],
+  ['setup', 'Setup'],
   ['contact', 'Contact'],
 ]
 

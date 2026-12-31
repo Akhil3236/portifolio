@@ -4,6 +4,7 @@ import Experience from '../components/Experience.jsx'
 import Projects from '../components/Projects.jsx'
 import Skills from '../components/Skills.jsx'
 import Activity from '../components/Activity.jsx'
+import Setup from '../components/Setup.jsx'
 import Contact from '../components/Contact.jsx'
 import { useReveal } from '../lib/hooks'
 
@@ -16,6 +17,7 @@ export default function Home() {
       <Experience />
       <Projects />
       <Skills />
+      <Setup />
       <Activity />
       <Contact />
     </>

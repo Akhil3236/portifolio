@@ -238,3 +238,17 @@ export const projects = [
     minor: true, // listed in the compact "Also built" row instead of a card
   },
 ]
+
+// Everything on the desk. Used by the hero illustration's hotspots (x, y are
+// coordinates in the 800 x 640 scene) and by the Setup section.
+export const setup = [
+  { id: 'monitor', name: 'Curved monitor', note: 'Main screen on a monitor arm. Terminal on the left, everything else on the right.', icon: 'monitor', x: 560, y: 160 },
+  { id: 'laptop', name: 'MacBook', note: 'On a laptop stand, running the show through the big screen.', icon: 'laptop', x: 112, y: 500 },
+  { id: 'keyboard', name: 'Portronics keyboard', note: 'Compact wireless keyboard with round keys.', icon: 'keyboard', x: 508, y: 522 },
+  { id: 'mouse', name: 'Vertical mouse', note: 'Ergonomic grip, easier on the wrist on long days.', icon: 'mouse', x: 652, y: 540 },
+  { id: 'controller', name: 'Gamepad', note: 'For breaks between deploys.', icon: 'gamepad', x: 176, y: 560 },
+  { id: 'speaker', name: 'Smart speaker', note: 'Round speaker under the monitor.', icon: 'speaker', x: 548, y: 392 },
+  { id: 'dock', name: '3-in-1 charging dock', note: 'Phone, watch and earbuds, with a clock. This one shows your real time.', icon: 'charging', x: 640, y: 460 },
+  { id: 'glasses', name: 'Glasses and organizer', note: 'Desk organizer holding my glasses and keys.', icon: 'glasses', x: 140, y: 384 },
+  { id: 'mat', name: 'Comic desk mat', note: 'Full size desk mat with a comic print.', icon: 'mat', x: 706, y: 586 },
+]

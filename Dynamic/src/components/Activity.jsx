@@ -54,7 +54,7 @@ export default function Activity() {
     <section className="section" id="activity">
       <div className="container">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="Activity"
           title="Consistency, tracked."
           intro="Daily problem solving on LeetCode and what I’ve been pushing to GitHub."
