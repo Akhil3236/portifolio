@@ -42,11 +42,17 @@ src/
 
 ## CI/CD
 
-- **CI** (`.github/workflows/ci.yml`): on every pull request and push to `main`,
-  GitHub Actions installs dependencies, runs lint, builds, and fails if the
-  gzipped JavaScript goes over a 200 KB budget.
-- **CD**: Vercel's Git integration deploys automatically. Pull requests get a
-  preview URL; merging to `main` deploys to production.
+One GitHub Actions workflow (`.github/workflows/ci.yml`):
 
-Workflow: branch, open a PR, wait for the green check and the Vercel preview,
+- **CI**: on every pull request and push to `main`, installs dependencies,
+  runs lint, builds, and fails if the gzipped JavaScript goes over 200 KB.
+- **CD**: if CI passes, the build is deployed to **Cloudflare Pages**
+  (project `akhiltuluri`). `main` goes to production; pull requests get a
+  preview URL. Needs the repo secrets `CLOUDFLARE_API_TOKEN` (permission:
+  Account > Cloudflare Pages > Edit) and `CLOUDFLARE_ACCOUNT_ID`.
+
+Cloudflare reads `public/_headers` for caching and security headers, and
+serves `index.html` for unknown paths, so routes like `/resume` work.
+
+Workflow: branch, open a PR, wait for the green check and the preview URL,
 then merge.
