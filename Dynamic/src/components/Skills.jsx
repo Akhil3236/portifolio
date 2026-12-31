@@ -62,7 +62,7 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section className="section" id="skills">
+    <section className="section section--alt" id="skills">
       <div className="container">
         <SectionHeading index="04" eyebrow="Skills" title="Tools I reach for." />
         <div className="skills">

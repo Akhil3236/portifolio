@@ -16,9 +16,11 @@ export const profile = {
   phone: '+91 9666440579',
   resume: '/Akhil_Tuluri_Resume.pdf',
   calLink: 'akhiltuluri',
-  roles: ['Backend Developer', 'Full Stack Developer', 'Freelancer on Upwork'],
+  current: 'Backend Developer at NextLevel Web',
+  // Rotating words after "I build" in the hero
+  builds: ['payment systems.', 'invoicing pipelines.', 'REST APIs.', 'cloud backends.'],
   tagline:
-    'I build payment, invoicing and API systems that businesses depend on every day, with Node.js, PostgreSQL, Redis and the cloud.',
+    "Backend developer working with Node.js, PostgreSQL, Redis and AWS. I design systems that move money and data reliably, and I care about the details that keep them running.",
   socials: {
     github: 'https://github.com/Akhil3236',
     linkedin: 'https://www.linkedin.com/in/akhil-tuluri-28973224a/',
@@ -233,5 +235,6 @@ export const projects = [
     stack: ['HTML', 'CSS', 'JavaScript', 'REST API'],
     live: 'https://akhil3236.github.io/weather-app/',
     code: 'https://github.com/Akhil3236/weather-app',
+    minor: true, // listed in the compact "Also built" row instead of a card
   },
 ]

@@ -4,7 +4,7 @@ import SectionHeading from './SectionHeading.jsx'
 
 export default function Experience() {
   return (
-    <section className="section" id="experience">
+    <section className="section section--alt" id="experience">
       <div className="container">
         <SectionHeading index="02" eyebrow="Experience" title="Where I've worked and studied." />
 

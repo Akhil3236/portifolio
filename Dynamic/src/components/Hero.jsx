@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { CalendarDays, ArrowDown, MapPin, Receipt, Puzzle, Server } from 'lucide-react'
+import { CalendarDays, ArrowDown, Receipt, Server } from 'lucide-react'
 import {
   SiReact, SiNodedotjs, SiExpress, SiMongodb, SiJavascript, SiTypescript, SiNextdotjs,
   SiPostgresql, SiRedis, SiDocker, SiGit, SiAmazonwebservices, SiStripe, SiWordpress,
@@ -35,11 +35,10 @@ const outerOrbit = [
   ['WordPress', SiWordpress, '#5aa6d6'],
 ]
 
-// Highlights pulled from real experience (see data/content.js)
+// Two highlights, placed in the corners outside the orbit so nothing overlaps.
 const highlights = [
-  { Icon: Server, title: '20+ REST APIs', text: 'built and optimized', pos: 'a' },
-  { Icon: Receipt, title: 'Payments and invoicing', text: 'Mollie, Stripe, Exact Online', pos: 'b' },
-  { Icon: Puzzle, title: '7 custom plugins', text: 'for FluentCart and Mollie', pos: 'c' },
+  { Icon: Receipt, title: 'Payments and invoicing', text: 'Mollie, Stripe, Exact Online', pos: 'a' },
+  { Icon: Server, title: '20+ REST APIs', text: 'built and optimized', pos: 'b' },
 ]
 
 function Orbit({ items, variant }) {
@@ -82,25 +81,28 @@ function HeroVisual() {
 }
 
 export default function Hero() {
-  const role = useTypewriter(profile.roles)
+  const thing = useTypewriter(profile.builds)
 
   return (
     <section className="hero" id="top">
       <div className="hero__bg" aria-hidden="true" />
       <div className="container hero__grid">
         <div className="hero__text">
-          <p className="pill">
-            <MapPin size={14} aria-hidden="true" /> {profile.location}
+          <p className="pill pill--status">
+            <span className="status-dot" aria-hidden="true" />
+            {profile.current}
           </p>
           <h1 className="hero__title">
-            Hi, I'm <span className="grad">{profile.name}</span>
-          </h1>
-          <p className="hero__role" aria-label={profile.roles.join(', ')}>
-            <span aria-hidden="true">
-              {role}
-              <span className="type-caret" />
+            Hi, I'm {profile.firstName}.
+            <span className="hero__title-line">
+              I build{' '}
+              <span className="sr-only">{profile.builds.join(', ')}</span>
+              <span className="grad hero__rotator" aria-hidden="true">
+                {thing}
+                <span className="type-caret" />
+              </span>
             </span>
-          </p>
+          </h1>
           <p className="hero__tagline">{profile.tagline}</p>
 
           <div className="hero__actions">
@@ -120,17 +122,16 @@ export default function Hero() {
             >
               View my work <ArrowDown size={16} aria-hidden="true" />
             </Link>
+            <ul className="socials socials--hero">
+              {socialLinks.map(({ href, label, Icon }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                    <Icon aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <ul className="socials socials--hero">
-            {socialLinks.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                  <Icon aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <HeroVisual />
