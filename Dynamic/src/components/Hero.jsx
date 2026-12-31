@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
-import { CalendarDays, ArrowDown, MapPin } from 'lucide-react'
+import { CalendarDays, ArrowDown, MapPin, Server, CreditCard, Rocket } from 'lucide-react'
 import {
   SiReact, SiNodedotjs, SiExpress, SiMongodb, SiJavascript, SiTypescript, SiNextdotjs,
   SiTailwindcss, SiPython, SiOpenjdk, SiCplusplus, SiGit, SiAmazonwebservices, SiStripe,
   SiMysql, SiFigma,
 } from 'react-icons/si'
+import avatar from '../assets/profile.webp'
 import { profile } from '../data/content'
 import { socialLinks } from '../data/socials'
 import { calButtonProps } from '../lib/cal'
@@ -18,27 +19,64 @@ const marquee = [
   ['AWS', SiAmazonwebservices], ['Figma', SiFigma],
 ]
 
-function CodeCard() {
+// Tech logos on the two orbit rings: [name, icon, brand color]
+const innerOrbit = [
+  ['React', SiReact, '#61dafb'],
+  ['Node.js', SiNodedotjs, '#5fa04e'],
+  ['MongoDB', SiMongodb, '#47a248'],
+  ['Express', SiExpress, '#e5e7eb'],
+]
+const outerOrbit = [
+  ['TypeScript', SiTypescript, '#3178c6'],
+  ['Next.js', SiNextdotjs, '#f5f5f5'],
+  ['Tailwind', SiTailwindcss, '#38bdf8'],
+  ['Stripe', SiStripe, '#7a73ff'],
+  ['Git', SiGit, '#f05032'],
+  ['AWS', SiAmazonwebservices, '#ff9900'],
+]
+
+// Highlights pulled from real experience (see data/content.js)
+const highlights = [
+  { Icon: Server, title: '20+ REST APIs', text: 'built and optimized', pos: 'a' },
+  { Icon: CreditCard, title: 'Stripe payments', text: '30% fewer failed checkouts', pos: 'b' },
+  { Icon: Rocket, title: '10+ projects', text: 'shipped end to end', pos: 'c' },
+]
+
+function Orbit({ items, variant }) {
   return (
-    <div className="code-card" aria-hidden="true">
-      <div className="code-card__bar">
-        <span /><span /><span />
-        <em>akhil.js</em>
+    <div className={`orbit orbit--${variant}`} style={{ '--n': items.length }}>
+      {items.map(([name, Icon, color], i) => (
+        <span key={name} className="orbit__item" style={{ '--i': i }}>
+          <span className="orbit__fix">
+            <span className="orbit__chip" style={{ color }} title={name}>
+              <Icon />
+            </span>
+          </span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function HeroVisual() {
+  return (
+    <div className="hero__visual" aria-hidden="true">
+      <Orbit items={outerOrbit} variant="outer" />
+      <Orbit items={innerOrbit} variant="inner" />
+      <div className="hero-avatar">
+        <img src={avatar} alt="" width="240" height="240" fetchPriority="high" decoding="async" />
       </div>
-      <pre className="code-card__body">
-        <code>
-          <span className="c-k">const</span> <span className="c-v">akhil</span> = {'{'}{'\n'}
-          {'  '}<span className="c-p">role</span>: <span className="c-s">"Full Stack Developer"</span>,{'\n'}
-          {'  '}<span className="c-p">base</span>: <span className="c-s">"NIT Srinagar"</span>,{'\n'}
-          {'  '}<span className="c-p">stack</span>: [<span className="c-s">"React"</span>, <span className="c-s">"Node"</span>, <span className="c-s">"Express"</span>, <span className="c-s">"MongoDB"</span>],{'\n'}
-          {'  '}<span className="c-p">loves</span>: <span className="c-s">"payments, APIs, clean UI"</span>,{'\n'}
-          {'  '}<span className="c-p">shipped</span>: <span className="c-n">10</span>,{'\n'}
-          {'  '}<span className="c-f">build</span>(<span className="c-v">idea</span>) {'{'}{'\n'}
-          {'    '}<span className="c-k">return</span> <span className="c-v">idea</span>.<span className="c-f">ship</span>();{'\n'}
-          {'  '}{'}'},{'\n'}
-          {'}'};<span className="caret" />
-        </code>
-      </pre>
+      {highlights.map(({ Icon, title, text, pos }) => (
+        <div key={title} className={`float-card float-card--${pos}`}>
+          <span className="float-card__icon">
+            <Icon size={18} />
+          </span>
+          <span>
+            <strong>{title}</strong>
+            <small>{text}</small>
+          </span>
+        </div>
+      ))}
     </div>
   )
 }
@@ -95,9 +133,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className="hero__visual">
-          <CodeCard />
-        </div>
+        <HeroVisual />
       </div>
 
       <div className="marquee" aria-label="Tech I work with">

@@ -27,7 +27,7 @@
 
   --radius: 16px;
   --radius-sm: 10px;
-  --container: 1140px;
+  --container: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
   --nav-h: 68px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -566,46 +566,197 @@ button {
   margin-top: 28px;
 }
 
+/* Hero visual: avatar, orbiting tech logos, floating highlight cards.
+   Sized with container units so everything scales with the box. */
 .hero__visual {
+  position: relative;
+  width: min(480px, 100%);
+  aspect-ratio: 1;
+  justify-self: center;
+  container-type: inline-size;
   animation: rise 1s var(--ease) 0.2s both;
-}
-
-.hero__visual > .code-card {
-  z-index: 1;
-}
-
-.code-card {
-  position: relative;
-  border-radius: var(--radius);
-  background: linear-gradient(180deg, #121715, #0c100e);
-  border: 1px solid var(--border-strong);
-  box-shadow:
-    0 40px 80px -30px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
-  transform: perspective(1200px) rotateY(-6deg) rotateX(3deg);
-  transition: transform 0.6s var(--ease);
-}
-
-.code-card:hover {
-  transform: perspective(1200px) rotateY(0) rotateX(0);
-}
-
-.hero__visual {
-  position: relative;
 }
 
 .hero__visual::before {
   content: '';
   position: absolute;
-  inset: 8% 6%;
-  border-radius: var(--radius);
+  inset: 24%;
+  border-radius: 50%;
   background: var(--grad);
-  opacity: 0.28;
-  filter: blur(48px);
+  opacity: 0.32;
+  filter: blur(64px);
   pointer-events: none;
 }
 
-.code-card__bar,
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  animation: spin var(--t) linear infinite;
+}
+
+.orbit--inner {
+  --d: 66cqw;
+  --t: 38s;
+  border-style: dashed;
+  border-color: rgba(var(--accent-rgb), 0.25);
+}
+
+.orbit--outer {
+  --d: 96cqw;
+  --t: 64s;
+  animation-direction: reverse;
+  background: radial-gradient(circle, transparent 60%, rgba(var(--accent-rgb), 0.04) 100%);
+}
+
+.orbit__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(calc(360deg / var(--n) * var(--i))) translateX(calc(var(--d) / 2));
+}
+
+.orbit__fix {
+  position: absolute;
+  transform: rotate(calc(-360deg / var(--n) * var(--i)));
+}
+
+.orbit__chip {
+  --chip: clamp(38px, 10.5cqw, 52px);
+  position: absolute;
+  left: calc(var(--chip) / -2);
+  top: calc(var(--chip) / -2);
+  display: grid;
+  place-items: center;
+  width: var(--chip);
+  height: var(--chip);
+  border-radius: 30%;
+  background: linear-gradient(180deg, #151b18, #0d1110);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.9);
+  /* cancel the ring's spin so logos stay upright */
+  animation: spin var(--t) linear infinite reverse;
+}
+
+.orbit--outer .orbit__chip {
+  animation-direction: normal;
+}
+
+.orbit__chip svg {
+  width: 46%;
+  height: 46%;
+}
+
+.hero__visual:hover .orbit,
+.hero__visual:hover .orbit__chip {
+  animation-play-state: paused;
+}
+
+.hero-avatar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36cqw;
+  height: 36cqw;
+  margin: -18cqw 0 0 -18cqw;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--grad);
+  box-shadow:
+    0 0 0 10px rgba(var(--accent-rgb), 0.07),
+    0 0 0 22px rgba(var(--accent-rgb), 0.035),
+    0 30px 80px -20px rgba(var(--accent-rgb), 0.55);
+}
+
+.hero-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f4f4f5;
+}
+
+.float-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px 11px 11px;
+  border-radius: 14px;
+  background: rgba(14, 19, 17, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  animation: bob 6s ease-in-out infinite;
+}
+
+.float-card__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.float-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.float-card small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.float-card--a {
+  top: 9%;
+  left: -8%;
+}
+
+.float-card--b {
+  top: 67%;
+  right: -6%;
+  animation-delay: -2s;
+}
+
+.float-card--c {
+  bottom: 2%;
+  left: 2%;
+  animation-delay: -4s;
+}
+
+@media (min-width: 1280px) {
+  .hero__visual {
+    width: min(540px, 100%);
+  }
+}
+
+/* Two-column but narrow: keep the cards inside the box. */
+@media (min-width: 961px) and (max-width: 1200px) {
+  .float-card--a {
+    left: -2%;
+  }
+
+  .float-card--b {
+    right: -1%;
+  }
+}
+
 .browser__bar {
   display: flex;
   align-items: center;
@@ -614,7 +765,6 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
-.code-card__bar span,
 .browser__bar span {
   width: 11px;
   height: 11px;
@@ -622,14 +772,10 @@ button {
   background: #3a3a44;
 }
 
-.code-card__bar span:nth-child(1),
 .browser__bar span:nth-child(1) { background: #ff5f57; }
-.code-card__bar span:nth-child(2),
 .browser__bar span:nth-child(2) { background: #febc2e; }
-.code-card__bar span:nth-child(3),
 .browser__bar span:nth-child(3) { background: #28c840; }
 
-.code-card__bar em,
 .browser__bar em {
   margin-left: 10px;
   font-style: normal;
@@ -639,33 +785,6 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.code-card__body {
-  margin: 0;
-  padding: 22px 22px 26px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.75;
-  color: #c9c9d3;
-  overflow-x: auto;
-}
-
-.c-k { color: #ff7b72; }
-.c-v { color: #e6e6ee; }
-.c-p { color: #79c0ff; }
-.c-s { color: #a5d6a7; }
-.c-n { color: var(--accent-2); }
-.c-f { color: #d2a8ff; }
-
-.caret {
-  display: inline-block;
-  width: 8px;
-  height: 1.1em;
-  margin-left: 4px;
-  vertical-align: -0.2em;
-  background: var(--text);
-  animation: blink 1s steps(1) infinite;
 }
 
 .marquee {
@@ -711,11 +830,11 @@ button {
 @media (max-width: 960px) {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
+    gap: 40px;
   }
 
-  .code-card {
-    transform: none;
+  .hero__visual {
+    width: min(440px, 100%);
   }
 }
 
@@ -724,9 +843,41 @@ button {
     flex: 1 1 100%;
   }
 
-  .code-card__body {
-    font-size: 12.5px;
-    padding: 18px;
+  .float-card {
+    gap: 8px;
+    padding: 8px 12px 8px 8px;
+    border-radius: 12px;
+  }
+
+  .float-card__icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .float-card__icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .float-card strong {
+    font-size: 13px;
+  }
+
+  .float-card small {
+    font-size: 11px;
+  }
+
+  .float-card--a {
+    left: -2%;
+  }
+
+  .float-card--b {
+    right: -2%;
+  }
+
+  .float-card--c {
+    left: 2%;
   }
 }
 
@@ -1549,6 +1700,18 @@ button {
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
   }
 }
 
