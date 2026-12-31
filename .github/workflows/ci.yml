@@ -1,0 +1,65 @@
+name: CI
+
+# Checks every pull request and every push to main.
+# Deployment (CD) is handled by Vercel's Git integration: pushes to main go to
+# production, pull requests get a preview URL. This workflow makes sure nothing
+# broken gets there.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Lint and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Dynamic
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Dynamic/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      # Keeps the site fast: fail if the gzipped JavaScript grows past the budget.
+      - name: Bundle size budget
+        run: |
+          BUDGET_KB=200
+          TOTAL=$(find dist/assets -name '*.js' -exec sh -c 'gzip -9 -c "$1" | wc -c' _ {} \; | awk '{s+=$1} END {print s}')
+          TOTAL_KB=$((TOTAL / 1024))
+          echo "Gzipped JS: ${TOTAL_KB} KB (budget ${BUDGET_KB} KB)"
+          echo "### Bundle size: ${TOTAL_KB} KB gzipped JS (budget ${BUDGET_KB} KB)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TOTAL_KB" -gt "$BUDGET_KB" ]; then
+            echo "::error::Gzipped JS is ${TOTAL_KB} KB, over the ${BUDGET_KB} KB budget"
+            exit 1
+          fi
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: Dynamic/dist
+          retention-days: 7

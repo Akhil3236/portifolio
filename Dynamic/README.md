@@ -39,3 +39,14 @@ src/
   pages/              Home and Resume
   lib/                Cal.com lazy loader, small hooks
 ```
+
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`): on every pull request and push to `main`,
+  GitHub Actions installs dependencies, runs lint, builds, and fails if the
+  gzipped JavaScript goes over a 200 KB budget.
+- **CD**: Vercel's Git integration deploys automatically. Pull requests get a
+  preview URL; merging to `main` deploys to production.
+
+Workflow: branch, open a PR, wait for the green check and the Vercel preview,
+then merge.
