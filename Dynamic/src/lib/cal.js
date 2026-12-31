@@ -17,8 +17,8 @@ export function loadCal() {
         cal('ui', {
           theme: 'dark',
           cssVarsPerTheme: {
-            light: { 'cal-brand': '#ff5a52' },
-            dark: { 'cal-brand': '#ff5a52' },
+            light: { 'cal-brand': '#34d399' },
+            dark: { 'cal-brand': '#34d399' },
           },
           hideEventTypeDetails: false,
           layout: 'month_view',

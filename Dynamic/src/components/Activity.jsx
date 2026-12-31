@@ -58,7 +58,7 @@ export default function Activity() {
           </div>
           <div className="card activity__item" data-reveal>
             <Embed
-              src="https://github-readme-activity-graph.vercel.app/graph?username=akhil3236&theme=github-compact&bg_color=00000000&hide_border=true&color=ff5a52&line=ff5a52&point=ffffff&area=true&area_color=ff5a52"
+              src="https://github-readme-activity-graph.vercel.app/graph?username=akhil3236&theme=github-compact&bg_color=00000000&hide_border=true&color=34d399&line=34d399&point=ffffff&area=true&area_color=34d399"
               alt="GitHub contribution activity graph for Akhil3236"
               address="github.com/Akhil3236"
               width={1200}

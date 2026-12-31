@@ -2,8 +2,8 @@
    Tokens
    ========================================================================== */
 :root {
-  --bg: #0a0a0d;
-  --bg-2: #101015;
+  --bg: #080b0a;
+  --bg-2: #0e1211;
   --surface: rgba(255, 255, 255, 0.035);
   --surface-2: rgba(255, 255, 255, 0.06);
   --border: rgba(255, 255, 255, 0.08);
@@ -11,9 +11,14 @@
   --text: #ededf1;
   --muted: #9b9ba8;
   --faint: #6b6b78;
-  --accent: #ff5a52;
-  --accent-2: #ff9a5c;
-  --accent-soft: rgba(255, 90, 82, 0.12);
+  /* Theme accent: change these to re-skin the whole site. */
+  --accent: #34d399;
+  --accent-rgb: 52, 211, 153;
+  --accent-2: #22d3ee;
+  --accent-2-rgb: 34, 211, 238;
+  --accent-hover: #6ee7b7;
+  --on-accent: #03140d;
+  --accent-soft: rgba(var(--accent-rgb), 0.12);
   --grad: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 100%);
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -104,7 +109,7 @@ button {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .container {
@@ -133,7 +138,7 @@ button {
   z-index: 100;
   padding: 10px 16px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-radius: var(--radius-sm);
   font-weight: 600;
 }
@@ -197,13 +202,13 @@ button {
 
 .btn--primary {
   background: var(--accent);
-  color: #fff;
-  box-shadow: 0 6px 24px -8px rgba(255, 90, 82, 0.7);
+  color: var(--on-accent);
+  box-shadow: 0 6px 24px -8px rgba(var(--accent-rgb), 0.6);
 }
 
 .btn--primary:hover {
-  background: #ff6d66;
-  box-shadow: 0 10px 30px -8px rgba(255, 90, 82, 0.8);
+  background: var(--accent-hover);
+  box-shadow: 0 10px 30px -8px rgba(var(--accent-rgb), 0.75);
 }
 
 .btn--primary:disabled {
@@ -479,8 +484,8 @@ button {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(600px 400px at 85% 25%, rgba(255, 90, 82, 0.16), transparent 70%),
-    radial-gradient(500px 360px at 10% 80%, rgba(255, 154, 92, 0.08), transparent 70%);
+    radial-gradient(600px 400px at 85% 25%, rgba(var(--accent-rgb), 0.14), transparent 70%),
+    radial-gradient(500px 360px at 10% 80%, rgba(var(--accent-2-rgb), 0.08), transparent 70%);
 }
 
 .hero__bg::after {
@@ -572,7 +577,7 @@ button {
 .code-card {
   position: relative;
   border-radius: var(--radius);
-  background: linear-gradient(180deg, #15151b, #0f0f14);
+  background: linear-gradient(180deg, #121715, #0c100e);
   border: 1px solid var(--border-strong);
   box-shadow:
     0 40px 80px -30px rgba(0, 0, 0, 0.8),
@@ -1051,7 +1056,7 @@ button {
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 90, 82, 0.09), transparent 60%);
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.09), transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -1412,7 +1417,7 @@ button {
 }
 
 .form-status--sent {
-  color: #5fd38d;
+  color: var(--accent);
 }
 
 .form-status--error {
