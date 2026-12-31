@@ -9,10 +9,11 @@ const links = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
+  { id: 'setup', label: 'Setup' },
   { id: 'contact', label: 'Contact' },
 ]
 // Every section on the page, so the highlight clears on ones not in the menu.
-const ids = ['top', 'about', 'experience', 'projects', 'skills', 'activity', 'contact']
+const ids = ['top', 'about', 'experience', 'projects', 'skills', 'setup', 'activity', 'contact']
 
 export default function Nav() {
   const { pathname } = useLocation()
