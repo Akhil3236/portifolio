@@ -983,18 +983,29 @@ button {
   font-size: 14px;
 }
 
+.about__certs-label {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+}
+
 .about__certs {
   display: grid;
-  gap: 8px;
-  margin-top: 22px;
-  padding-top: 22px;
-  border-top: 1px solid var(--border);
+  gap: 10px;
+  margin-top: 12px;
   text-align: left;
 }
 
 .about__certs li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  line-height: 1.45;
   gap: 8px;
   font-size: 14px;
   color: var(--muted);
@@ -1002,6 +1013,7 @@ button {
 
 .about__certs svg {
   flex: none;
+  margin-top: 2px;
   color: var(--accent);
 }
 
@@ -1026,6 +1038,7 @@ button {
 .stat {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   padding: 22px;
 }
 
@@ -1131,6 +1144,15 @@ button {
   margin-top: 2px;
   color: var(--accent);
   font-weight: 500;
+}
+
+.job__location {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.sub-heading--spaced {
+  margin-top: 36px;
 }
 
 .job__period {
@@ -1280,6 +1302,74 @@ button {
   margin-top: auto;
 }
 
+/* Architecture diagram used when a project has no screenshot */
+.project__media--flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 18px;
+  background:
+    radial-gradient(70% 90% at 50% 50%, rgba(var(--accent-rgb), 0.1), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--bg-2);
+}
+
+.flow__node {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 180px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(12, 16, 14, 0.92);
+  text-align: center;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.9);
+}
+
+.flow__node--core {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow:
+    0 0 0 4px rgba(var(--accent-rgb), 0.08),
+    0 14px 30px -16px rgba(0, 0, 0, 0.9);
+}
+
+.flow__node strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.flow__node small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.flow__arrow {
+  flex: none;
+  color: var(--accent);
+}
+
+.project--featured .project__media--flow {
+  padding: 32px;
+  gap: 12px;
+}
+
+.project--featured .flow__node {
+  padding: 16px 12px;
+}
+
+.project--featured .flow__node strong {
+  font-size: 15px;
+}
+
 .projects-featured {
   display: grid;
   gap: 20px;
@@ -1340,8 +1430,14 @@ button {
 /* Skills -------------------------------------------------------------------------- */
 .skills {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+}
+
+@media (max-width: 1080px) {
+  .skills {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .skill-group {

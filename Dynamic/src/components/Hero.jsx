@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import { CalendarDays, ArrowDown, MapPin, Server, CreditCard, Rocket } from 'lucide-react'
+import { CalendarDays, ArrowDown, MapPin, Receipt, Puzzle, Server } from 'lucide-react'
 import {
   SiReact, SiNodedotjs, SiExpress, SiMongodb, SiJavascript, SiTypescript, SiNextdotjs,
-  SiTailwindcss, SiPython, SiOpenjdk, SiCplusplus, SiGit, SiAmazonwebservices, SiStripe,
-  SiMysql, SiFigma,
+  SiPostgresql, SiRedis, SiDocker, SiGit, SiAmazonwebservices, SiStripe, SiWordpress,
+  SiThreedotjs, SiSocketdotio, SiPhp,
 } from 'react-icons/si'
 import avatar from '../assets/profile.webp'
 import { profile } from '../data/content'
@@ -12,34 +12,34 @@ import { calButtonProps } from '../lib/cal'
 import { useTypewriter } from '../lib/hooks'
 
 const marquee = [
-  ['JavaScript', SiJavascript], ['TypeScript', SiTypescript], ['React', SiReact],
-  ['Next.js', SiNextdotjs], ['Node.js', SiNodedotjs], ['Express', SiExpress],
-  ['MongoDB', SiMongodb], ['MySQL', SiMysql], ['Stripe', SiStripe], ['Tailwind', SiTailwindcss],
-  ['Python', SiPython], ['Java', SiOpenjdk], ['C++', SiCplusplus], ['Git', SiGit],
-  ['AWS', SiAmazonwebservices], ['Figma', SiFigma],
+  ['Node.js', SiNodedotjs], ['TypeScript', SiTypescript], ['JavaScript', SiJavascript],
+  ['Express', SiExpress], ['Next.js', SiNextdotjs], ['PostgreSQL', SiPostgresql],
+  ['MongoDB', SiMongodb], ['Redis', SiRedis], ['Docker', SiDocker], ['AWS', SiAmazonwebservices],
+  ['Stripe', SiStripe], ['WordPress', SiWordpress], ['PHP', SiPhp], ['Socket.IO', SiSocketdotio],
+  ['React', SiReact], ['Three.js', SiThreedotjs], ['Git', SiGit],
 ]
 
 // Tech logos on the two orbit rings: [name, icon, brand color]
 const innerOrbit = [
-  ['React', SiReact, '#61dafb'],
   ['Node.js', SiNodedotjs, '#5fa04e'],
-  ['MongoDB', SiMongodb, '#47a248'],
-  ['Express', SiExpress, '#e5e7eb'],
+  ['PostgreSQL', SiPostgresql, '#6b9ed6'],
+  ['Redis', SiRedis, '#ff4438'],
+  ['Docker', SiDocker, '#2496ed'],
 ]
 const outerOrbit = [
   ['TypeScript', SiTypescript, '#3178c6'],
-  ['Next.js', SiNextdotjs, '#f5f5f5'],
-  ['Tailwind', SiTailwindcss, '#38bdf8'],
-  ['Stripe', SiStripe, '#7a73ff'],
-  ['Git', SiGit, '#f05032'],
   ['AWS', SiAmazonwebservices, '#ff9900'],
+  ['Stripe', SiStripe, '#7a73ff'],
+  ['MongoDB', SiMongodb, '#47a248'],
+  ['React', SiReact, '#61dafb'],
+  ['WordPress', SiWordpress, '#5aa6d6'],
 ]
 
 // Highlights pulled from real experience (see data/content.js)
 const highlights = [
   { Icon: Server, title: '20+ REST APIs', text: 'built and optimized', pos: 'a' },
-  { Icon: CreditCard, title: 'Stripe payments', text: '30% fewer failed checkouts', pos: 'b' },
-  { Icon: Rocket, title: '10+ projects', text: 'shipped end to end', pos: 'c' },
+  { Icon: Receipt, title: 'Payments and invoicing', text: 'Mollie, Stripe, Exact Online', pos: 'b' },
+  { Icon: Puzzle, title: '7 custom plugins', text: 'for FluentCart and Mollie', pos: 'c' },
 ]
 
 function Orbit({ items, variant }) {

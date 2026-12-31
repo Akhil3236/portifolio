@@ -10,15 +10,15 @@ import weather from '../assets/projects/weather.webp'
 export const profile = {
   name: 'Akhil Tuluri',
   firstName: 'Akhil',
-  role: 'Full Stack Developer',
-  location: 'NIT Srinagar, Jammu and Kashmir',
+  role: 'Backend Developer',
+  location: 'Andhra Pradesh, India',
   email: 'akhiltuluri123@gmail.com',
   phone: '+91 9666440579',
   resume: '/Akhil_Tuluri_Resume.pdf',
   calLink: 'akhiltuluri',
-  roles: ['Full Stack Developer', 'Backend Engineer', 'CS Undergrad at NIT Srinagar'],
+  roles: ['Backend Developer', 'Full Stack Developer', 'Freelancer on Upwork'],
   tagline:
-    'I build robust, scalable and user friendly web applications, from payment flows and REST APIs to polished React front ends.',
+    'I build payment, invoicing and API systems that businesses depend on every day, with Node.js, PostgreSQL, Redis and the cloud.',
   socials: {
     github: 'https://github.com/Akhil3236',
     linkedin: 'https://www.linkedin.com/in/akhil-tuluri-28973224a/',
@@ -35,49 +35,113 @@ export const emailjsConfig = {
 
 export const about = {
   paragraphs: [
-    "I'm a Full Stack Developer and Computer Science student at NIT Srinagar. I work across the stack with React, Node.js, Express and MongoDB, and I enjoy the backend most: payments, APIs, auth and the logic that keeps a product reliable.",
-    "I like solving hard problems with clean, simple code and shipping things people actually use. I've built production backends for real clients and I'm always picking up new tools along the way.",
+    "I'm a backend developer and a Computer Science student at NIT Srinagar (class of 2026). For over a year I've worked remotely for NextLevel Web in Amsterdam, building the payment and invoicing systems behind their stores: syncing orders from FluentCart and Mollie into Exact Online, with job queues, safe retries and automatic corrections when something fails.",
+    'I also freelance on Upwork, helping international clients with architecture, third party API integrations and cloud deployment. Next, I want to go deeper into cloud computing and distributed systems, and keep building scalable, reliable systems that businesses depend on every day.',
   ],
   stats: [
-    { value: '6+', label: 'Months of experience' },
-    { value: '10+', label: 'Projects built' },
-    { value: '2+', label: 'Client products shipped' },
+    { value: '1+', label: 'Year of production backend work' },
+    { value: '7', label: 'Custom WordPress plugins shipped' },
+    { value: '20+', label: 'REST APIs built' },
   ],
-  certifications: ['AWS Cloud Practitioner', 'HackerRank Gold Badge', 'Full Stack Web Dev Bootcamp'],
+  highlightsLabel: 'Achievements',
+  highlights: [
+    'NTSE Stage 1, top 1% of 500,000+ students in the state',
+    'Junior ChessComp 2018 semi-finalist (200+ players)',
+    'Regular DSA problem solver on LeetCode',
+    'AWS Cloud Practitioner',
+    'HackerRank Gold Badge',
+  ],
 }
 
 export const experience = [
   {
+    role: 'Backend Developer',
+    company: 'NextLevel Web',
+    location: 'Amsterdam, Netherlands (Remote)',
+    period: 'Mar 2025 to Present',
+    points: [
+      'Designed and built a Node.js backend that syncs orders from FluentCart (WordPress) and Mollie payments into Exact Online for automated invoicing, using PostgreSQL, Redis, BullMQ job queues and Docker, deployed on Railway.',
+      'Made the sync safe to retry with idempotency checks on every Exact Online write, shared OAuth token refresh to avoid duplicate requests, and automatic credit notes to correct failed invoices.',
+      'Developed and documented seven custom WordPress plugins for FluentCart and Mollie, including a WP CLI tool that migrates subscriptions into Mollie, a donations and fundraising module, sequential payment references and an ActiveCampaign integration.',
+      'Built an interactive release test checklist covering every sync scenario, used to verify and sign off each production rollout.',
+    ],
+    stack: ['Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'Docker', 'Mollie', 'Exact Online', 'WordPress'],
+  },
+  {
+    role: 'Freelance Backend Developer',
+    company: 'Upwork',
+    location: 'Remote',
+    period: 'Mar 2025 to Present',
+    points: [
+      'Work directly with international clients on backend projects, covering architecture, third party API integrations and deployment on Node.js and cloud infrastructure.',
+      'Built a proof of concept AI gateway on Kong for a prospective client, to route and manage requests to LLM providers from one place.',
+    ],
+    stack: ['Node.js', 'Kong', 'Cloud', 'API integrations'],
+  },
+  {
     role: 'Backend Developer Intern',
     company: 'Pamsar Technologies',
-    period: 'Oct 2025 to Feb 2026',
+    location: 'Pune, India',
+    period: 'Sept 2024 to Mar 2025',
     points: [
-      'Integrated Stripe payments (PaymentIntent, Webhooks, Customer API) with Node.js and Express for secure online transactions, reducing checkout failures by 30%.',
-      'Built and optimized 20+ REST APIs with Node.js, Express and MongoDB for admin modules: users, orders, roles and permissions.',
-      'Designed scalable backend architecture with cross functional teams, adding role based auth, input validation and standardized error handling.',
+      'Integrated Stripe payments (PaymentIntents, webhooks and the Customer API) with Node.js and Express, cutting checkout failures by about 30%.',
+      'Built 20+ REST APIs with Node.js, Express and MongoDB for the admin panel, covering users, orders, roles and permissions.',
+      'Added role based authentication, input validation and consistent error handling across services, reducing bugs reaching production.',
     ],
     stack: ['Node.js', 'Express', 'MongoDB', 'Stripe'],
   },
   {
     role: 'Full Stack Developer Intern',
     company: 'Ardent Pvt Limited',
+    location: 'India',
     period: 'Dec 2024 to Feb 2025',
     points: [
       'Developed a complete authentication system with registration, login and role based access control for 100+ users using React and Node.js.',
       'Improved UI responsiveness by 30% by cutting page reloads and adding client side validation.',
-      'Worked hands on with React components, REST APIs, Express routing and MongoDB integration.',
     ],
     stack: ['React', 'Node.js', 'Express', 'MongoDB'],
   },
 ]
 
 export const education = [
-  { title: 'B.Tech, Computer Science and Engineering', place: 'NIT Srinagar', period: '2022 to Present' },
-  { title: 'Intermediate (M.P.C)', place: 'Sasi New Gen Junior College, AP', period: '2020 to 2022' },
-  { title: 'Secondary School (S.S.C)', place: 'Sasi Eng Medium High School, AP', period: '2019 to 2020' },
+  {
+    title: 'B.Tech, Computer Science',
+    place: 'National Institute of Technology Srinagar, J&K',
+    period: 'Sept 2022 to July 2026',
+  },
+  {
+    title: 'Intermediate (MPC), 91%',
+    place: 'Sasi New Gen Junior College, Vellivennu, AP',
+    period: 'July 2020 to Aug 2022',
+  },
+  { title: 'Secondary School (SSC)', place: 'Sasi Eng Medium High School, AP', period: '2019 to 2020' },
 ]
 
+export const coursework = [
+  'Data Structures and Algorithms',
+  'Database Management Systems',
+  'Operating Systems',
+  'Artificial Intelligence',
+  'Object Oriented Programming',
+  'Software Engineering',
+  'Web Technologies',
+]
+
+// Projects without a screenshot show `flow`: a small architecture diagram.
 export const projects = [
+  {
+    title: 'Order to Invoice Sync',
+    kind: 'NextLevel Web',
+    flow: [
+      { label: 'FluentCart + Mollie', sub: 'orders and payments' },
+      { label: 'Sync service', sub: 'Node.js, BullMQ, Redis' },
+      { label: 'Exact Online', sub: 'invoices, credit notes' },
+    ],
+    description:
+      'Production backend that turns store orders and Mollie payments into Exact Online invoices automatically. Every write is idempotent, OAuth tokens refresh safely across workers, and failed invoices are corrected with automatic credit notes.',
+    stack: ['Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'Docker', 'Railway'],
+    featured: true,
+  },
   {
     title: 'La Dolce Vita',
     kind: 'Client work',
@@ -99,14 +163,38 @@ export const projects = [
     featured: true,
   },
   {
+    title: 'FitFuel',
+    kind: 'Scalable e-commerce',
+    flow: [
+      { label: 'Next.js store', sub: 'cart and checkout' },
+      { label: 'Node API', sub: 'EC2 + load balancer' },
+      { label: 'Lambda + SQS', sub: 'emails and orders' },
+    ],
+    description:
+      'A fitness supplements store built to learn how real e-commerce backends scale. Email verification and order processing run on AWS Lambda and SQS so checkout never waits, orders are tracked live over WebSockets, and it runs on EC2 behind a load balancer with CloudWatch.',
+    stack: ['Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'Redis', 'AWS'],
+  },
+  {
     title: 'MetaMeet',
-    kind: 'Product',
+    kind: '3D collaboration',
     image: metameet,
     description:
-      'A real time 3D metaverse for virtual collaboration. Users create avatars, join immersive rooms and interact live over WebSockets.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io'],
+      'A browser based virtual office where people move around as avatars across 10+ zones, chat and join Jitsi video calls. Socket.IO keeps avatars in sync at around 500 events per minute, with 50+ concurrent users at 60 FPS in WebGL.',
+    stack: ['React', 'Three.js', 'Node.js', 'Socket.IO', 'MongoDB', 'JWT'],
     live: 'https://www.metameet.digital/',
     code: 'https://github.com/Akhil3236/Metameet',
+  },
+  {
+    title: 'Kong AI Gateway',
+    kind: 'Proof of concept',
+    flow: [
+      { label: 'Client apps', sub: 'one endpoint' },
+      { label: 'Kong gateway', sub: 'route and manage' },
+      { label: 'LLM providers', sub: 'multiple vendors' },
+    ],
+    description:
+      'A proof of concept for a prospective client: an AI gateway on Kong that routes and manages requests to multiple LLM providers from one place.',
+    stack: ['Kong', 'Docker', 'LLM APIs'],
   },
   {
     title: 'AI Chat Interface',

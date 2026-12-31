@@ -1,43 +1,62 @@
-import { Layout, Server, Wrench, Code2 } from 'lucide-react'
 import {
-  SiReact, SiJavascript, SiTypescript, SiHtml5, SiCss3, SiTailwindcss, SiVite, SiRedux,
-  SiNextdotjs, SiNodedotjs, SiExpress, SiMongodb, SiMysql, SiStripe, SiSocketdotio, SiGit,
-  SiGithub, SiPostman, SiVercel, SiNetlify, SiAmazonwebservices, SiOpenjdk, SiPython,
-  SiCplusplus, SiLinux,
+  Code2, Server, Database, Cloud, Plug, Layout, Network, Radio, ListOrdered, CreditCard,
+  Receipt, ShoppingCart, Mail, Table2,
+} from 'lucide-react'
+import {
+  SiJavascript, SiTypescript, SiOpenjdk, SiPhp, SiNodedotjs, SiExpress, SiNextdotjs,
+  SiSocketdotio, SiPostgresql, SiMongodb, SiMysql, SiRedis, SiAmazonwebservices, SiDocker,
+  SiRailway, SiRender, SiLinux, SiGit, SiStripe, SiWordpress, SiKong, SiReact, SiThreedotjs,
+  SiTailwindcss, SiJest, SiPostman,
 } from 'react-icons/si'
-import { VscVscode } from 'react-icons/vsc'
 import SectionHeading from './SectionHeading.jsx'
 
+// Grouped exactly as on the resume. Items without a brand logo use a generic icon.
 const groups = [
   {
-    title: 'Frontend',
-    Icon: Layout,
+    title: 'Languages',
+    Icon: Code2,
     items: [
-      ['React', SiReact], ['Next.js', SiNextdotjs], ['JavaScript', SiJavascript],
-      ['TypeScript', SiTypescript], ['HTML5', SiHtml5], ['CSS3', SiCss3],
-      ['Tailwind', SiTailwindcss], ['Redux', SiRedux], ['Vite', SiVite],
+      ['JavaScript', SiJavascript], ['TypeScript', SiTypescript], ['Java', SiOpenjdk],
+      ['PHP', SiPhp], ['SQL', Table2],
     ],
   },
   {
     title: 'Backend',
     Icon: Server,
     items: [
-      ['Node.js', SiNodedotjs], ['Express', SiExpress], ['MongoDB', SiMongodb],
-      ['MySQL', SiMysql], ['Stripe', SiStripe], ['Socket.io', SiSocketdotio],
+      ['Node.js', SiNodedotjs], ['Express.js', SiExpress], ['Next.js', SiNextdotjs],
+      ['REST APIs', Network], ['WebSockets', Radio], ['Socket.IO', SiSocketdotio],
+      ['BullMQ', ListOrdered],
     ],
   },
   {
-    title: 'Tools and Cloud',
-    Icon: Wrench,
+    title: 'Databases',
+    Icon: Database,
+    items: [['PostgreSQL', SiPostgresql], ['MongoDB', SiMongodb], ['MySQL', SiMysql], ['Redis', SiRedis]],
+  },
+  {
+    title: 'Cloud and DevOps',
+    Icon: Cloud,
     items: [
-      ['Git', SiGit], ['GitHub', SiGithub], ['Postman', SiPostman], ['VS Code', VscVscode],
-      ['AWS', SiAmazonwebservices], ['Vercel', SiVercel], ['Netlify', SiNetlify],
+      ['AWS (EC2, Lambda, SQS)', SiAmazonwebservices], ['Docker', SiDocker],
+      ['Railway', SiRailway], ['Render', SiRender], ['Linux', SiLinux], ['Git', SiGit],
     ],
   },
   {
-    title: 'Languages',
-    Icon: Code2,
-    items: [['Java', SiOpenjdk], ['Python', SiPython], ['C++', SiCplusplus], ['Linux', SiLinux]],
+    title: 'Integrations',
+    Icon: Plug,
+    items: [
+      ['Stripe', SiStripe], ['Mollie', CreditCard], ['Exact Online', Receipt],
+      ['WordPress', SiWordpress], ['FluentCart', ShoppingCart], ['ActiveCampaign', Mail], ['Kong', SiKong],
+    ],
+  },
+  {
+    title: 'Frontend and Testing',
+    Icon: Layout,
+    items: [
+      ['React', SiReact], ['Three.js', SiThreedotjs], ['Tailwind CSS', SiTailwindcss],
+      ['Jest', SiJest], ['Postman', SiPostman],
+    ],
   },
 ]
 

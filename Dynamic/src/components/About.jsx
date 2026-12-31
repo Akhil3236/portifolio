@@ -16,8 +16,9 @@ export default function About() {
             </div>
             <h3>{profile.name}</h3>
             <p className="muted">{profile.role}</p>
-            <ul className="about__certs" aria-label="Certifications">
-              {about.certifications.map((c) => (
+            <p className="about__certs-label">{about.highlightsLabel}</p>
+            <ul className="about__certs" aria-label={about.highlightsLabel}>
+              {about.highlights.map((c) => (
                 <li key={c}>
                   <Award size={14} aria-hidden="true" /> {c}
                 </li>
