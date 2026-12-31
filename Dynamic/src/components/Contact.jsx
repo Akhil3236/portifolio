@@ -41,7 +41,7 @@ export default function Contact() {
         <SectionHeading
           index="06"
           eyebrow="Contact"
-          title="Let's build something."
+          title="Let’s build something."
           intro="Open to new projects, roles and collaborations. The fastest way to reach me is a quick call or an email."
         />
 
@@ -94,7 +94,7 @@ export default function Contact() {
               )}
             </button>
             <p className={`form-status form-status--${status}`} role="status" aria-live="polite">
-              {status === 'sent' && "Thanks! Your message is on its way. I'll reply soon."}
+              {status === 'sent' && "Thanks! Your message is on its way. I’ll reply soon."}
               {status === 'error' && `Something went wrong. Please email me at ${profile.email}.`}
             </p>
           </form>

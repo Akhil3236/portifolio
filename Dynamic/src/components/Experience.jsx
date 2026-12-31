@@ -6,7 +6,7 @@ export default function Experience() {
   return (
     <section className="section section--alt" id="experience">
       <div className="container">
-        <SectionHeading index="02" eyebrow="Experience" title="Where I've worked and studied." />
+        <SectionHeading index="02" eyebrow="Experience" title="Where I’ve worked and studied." />
 
         <div className="exp">
           <div>

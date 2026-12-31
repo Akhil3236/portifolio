@@ -36,7 +36,7 @@ export default function Resume() {
         <div className="resume__viewer card">
           <object data={`${profile.resume}#view=FitH`} type="application/pdf" aria-label={`${profile.name} resume`}>
             <div className="resume__fallback">
-              <p>Your browser can't show the PDF inline.</p>
+              <p>Your browser can’t show the PDF inline.</p>
               <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
                 Open resume <ExternalLink size={16} aria-hidden="true" />
               </a>

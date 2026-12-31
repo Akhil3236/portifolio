@@ -10,11 +10,20 @@ export function useReveal() {
     }
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-            io.unobserve(entry.target)
+        // Items entering together reveal one after another, top-left first.
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+        visible.forEach((entry, i) => {
+          const el = entry.target
+          const delay = Math.min(i * 80, 400)
+          if (delay) {
+            el.style.transitionDelay = `${delay}ms`
+            // Clear it afterwards so hover transitions aren't delayed.
+            setTimeout(() => (el.style.transitionDelay = ''), delay + 800)
           }
+          el.classList.add('is-visible')
+          io.unobserve(el)
         })
       },
       { rootMargin: '0px 0px -6% 0px', threshold: 0 },

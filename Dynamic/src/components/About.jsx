@@ -2,6 +2,7 @@ import { Award } from 'lucide-react'
 import avatar from '../assets/profile.webp'
 import { about, profile } from '../data/content'
 import SectionHeading from './SectionHeading.jsx'
+import Counter from './Counter.jsx'
 
 export default function About() {
   return (
@@ -36,7 +37,9 @@ export default function About() {
               {about.stats.map((s) => (
                 <div key={s.label} className="stat card">
                   <dt>{s.label}</dt>
-                  <dd className="grad">{s.value}</dd>
+                  <dd className="grad">
+                    <Counter value={s.value} />
+                  </dd>
                 </div>
               ))}
             </dl>

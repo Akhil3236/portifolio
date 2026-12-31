@@ -4,11 +4,27 @@ import { SiGithub } from 'react-icons/si'
 import { profile, projects } from '../data/content'
 import SectionHeading from './SectionHeading.jsx'
 
-// Spotlight that follows the pointer inside a card (CSS vars, no re-render).
+// Spotlight + gentle 3D tilt that follow the pointer (CSS vars, no re-render).
+const canTilt =
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function onPointerMove(e) {
-  const r = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
-  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+  const el = e.currentTarget
+  const r = el.getBoundingClientRect()
+  const x = e.clientX - r.left
+  const y = e.clientY - r.top
+  el.style.setProperty('--mx', `${x}px`)
+  el.style.setProperty('--my', `${y}px`)
+  if (!canTilt) return
+  const max = el.classList.contains('project--featured') ? 2 : 5
+  el.style.setProperty('--ry', `${((x / r.width) - 0.5) * max * 2}deg`)
+  el.style.setProperty('--rx', `${(0.5 - y / r.height) * max * 2}deg`)
+}
+
+function onPointerLeave(e) {
+  e.currentTarget.style.setProperty('--rx', '0deg')
+  e.currentTarget.style.setProperty('--ry', '0deg')
 }
 
 // For projects without a screenshot: a small architecture diagram.
@@ -40,7 +56,7 @@ function ProjectCard({ p, featured }) {
     </span>
   )
   return (
-    <article className={`project card ${featured ? 'project--featured' : ''}`} onPointerMove={onPointerMove} data-reveal>
+    <article className={`project card ${featured ? 'project--featured' : ''}`} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} data-reveal>
       {!p.image ? (
         <Flow steps={p.flow} title={p.title} />
       ) : href ? (

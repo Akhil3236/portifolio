@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
+import ScrollProgress from './components/ScrollProgress.jsx'
 import { preloadCalWhenIdle } from './lib/cal'
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
+      <ScrollProgress />
       <Nav />
       <main id="main">
         <Outlet />

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, FileText } from 'lucide-react'
 import { useActiveSection } from '../lib/hooks'
+import ThemeToggle from './ThemeToggle.jsx'
 
 const links = [
   { id: 'about', label: 'About' },
@@ -88,6 +89,8 @@ export default function Nav() {
           </Link>
         </nav>
 
+        <div className="nav__end">
+          <ThemeToggle />
         <button
           className="nav__toggle"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -96,6 +99,7 @@ export default function Nav() {
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
+        </div>
       </div>
     </header>
   )

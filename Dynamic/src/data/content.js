@@ -37,7 +37,7 @@ export const emailjsConfig = {
 
 export const about = {
   paragraphs: [
-    "I'm a backend developer and a Computer Science student at NIT Srinagar (class of 2026). For over a year I've worked remotely for NextLevel Web in Amsterdam, building the payment and invoicing systems behind their stores: syncing orders from FluentCart and Mollie into Exact Online, with job queues, safe retries and automatic corrections when something fails.",
+    "I’m a backend developer and a Computer Science student at NIT Srinagar (class of 2026). For over a year I’ve worked remotely for NextLevel Web in Amsterdam, building the payment and invoicing systems behind their stores: syncing orders from FluentCart and Mollie into Exact Online, with job queues, safe retries and automatic corrections when something fails.",
     'I also freelance on Upwork, helping international clients with architecture, third party API integrations and cloud deployment. Next, I want to go deeper into cloud computing and distributed systems, and keep building scalable, reliable systems that businesses depend on every day.',
   ],
   stats: [

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { CalendarDays, ArrowDown, Receipt, Server } from 'lucide-react'
 import {
@@ -58,8 +59,42 @@ function Orbit({ items, variant }) {
 }
 
 function HeroVisual() {
+  const ref = useRef(null)
+
+  // Depth parallax: layers drift with the pointer by different amounts.
+  useEffect(() => {
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const el = ref.current
+    const hero = el?.closest('.hero')
+    if (!fine || reduce || !el || !hero) return
+    let frame = 0
+    const onMove = (e) => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const r = el.getBoundingClientRect()
+        const px = (e.clientX - (r.left + r.width / 2)) / window.innerWidth
+        const py = (e.clientY - (r.top + r.height / 2)) / window.innerHeight
+        el.style.setProperty('--px', px.toFixed(3))
+        el.style.setProperty('--py', py.toFixed(3))
+      })
+    }
+    const onLeave = () => {
+      el.style.setProperty('--px', 0)
+      el.style.setProperty('--py', 0)
+    }
+    hero.addEventListener('pointermove', onMove)
+    hero.addEventListener('pointerleave', onLeave)
+    return () => {
+      cancelAnimationFrame(frame)
+      hero.removeEventListener('pointermove', onMove)
+      hero.removeEventListener('pointerleave', onLeave)
+    }
+  }, [])
+
   return (
-    <div className="hero__visual" aria-hidden="true">
+    <div className="hero__visual" aria-hidden="true" ref={ref}>
       <Orbit items={outerOrbit} variant="outer" />
       <Orbit items={innerOrbit} variant="inner" />
       <div className="hero-avatar">
@@ -93,7 +128,7 @@ export default function Hero() {
             {profile.current}
           </p>
           <h1 className="hero__title">
-            Hi, I'm {profile.firstName}.
+            Hi, I’m {profile.firstName}.
             <span className="hero__title-line">
               I build{' '}
               <span className="sr-only">{profile.builds.join(', ')}</span>

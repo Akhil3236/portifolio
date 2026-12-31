@@ -1,6 +1,7 @@
 // Cal.com is loaded lazily (idle time, hover, or first click) so it never
 // blocks the initial page load.
 import { profile } from '../data/content'
+import { getTheme, onThemeChange } from './theme'
 
 const NAMESPACE = '15min'
 let calPromise = null
@@ -14,10 +15,11 @@ export function loadCal() {
     calPromise = import('@calcom/embed-react')
       .then(({ getCalApi }) => getCalApi({ namespace: NAMESPACE }))
       .then(async (cal) => {
+        onThemeChange(() => cal('ui', { theme: getTheme() }))
         cal('ui', {
-          theme: 'dark',
+          theme: getTheme(),
           cssVarsPerTheme: {
-            light: { 'cal-brand': '#34d399' },
+            light: { 'cal-brand': '#059669' },
             dark: { 'cal-brand': '#34d399' },
           },
           hideEventTypeDetails: false,
